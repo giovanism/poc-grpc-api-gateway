@@ -1,0 +1,31 @@
+syntax = "proto3";
+
+package echo;
+
+import "meshapi/gateway/annotations.proto"; 
+
+option go_package = "demo/echo";
+
+message EchoRequest {
+    string text = 1;
+    bool capitalize = 2;
+}
+
+message EchoResponse {
+    string text = 1;
+}
+
+service EchoService {
+    // Echo returns the received text and make it louder too!
+    rpc Echo(EchoRequest) returns (EchoResponse) {
+        option (meshapi.gateway.http) = {
+            get: '/echo/{text}' 
+            additional_bindings: [ 
+              {
+                post: '/echo',
+                body: '*' 
+              }
+            ]
+        };
+    };
+}

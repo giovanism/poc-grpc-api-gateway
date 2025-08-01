@@ -1,0 +1,13 @@
+version: v1
+plugins:
+  - out: gen
+    name: go
+
+  - out: gen
+    name: go-grpc
+
+  - out: gen
+    name: grpc-api-gateway
+
+  - out: gen
+    name: openapiv3
